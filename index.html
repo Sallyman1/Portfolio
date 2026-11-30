@@ -3,198 +3,305 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ahmed Abdiqani Sharif Ahmed · Portfolio</title>
-  <meta name="description" content="Computer Science student at the University of Westminster. Java and Spring, databases, and game development in Unreal Engine 5 and Roblox (Lua).">
+  <title>Ahmed Sharif</title>
+  <meta name="description" content="Ahmed Abdiqani Sharif Ahmed: Computer Science student at the University of Westminster. Java and Spring, databases, and games in Unreal Engine 5 and Roblox.">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand">Ahmed Sharif</a>
-      <nav>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </nav>
+  <!-- ============ BACKGROUND SCENE: the street at night ============ -->
+  <div class="scene" aria-hidden="true">
+    <svg class="street" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#05070c"/>
+          <stop offset="1" stop-color="#121a2a"/>
+        </linearGradient>
+        <radialGradient id="lamp" cx="0.5" cy="0" r="1">
+          <stop offset="0" stop-color="#f2b84b" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#f2b84b" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="moonGlow">
+          <stop offset="0" stop-color="#cfd8e8" stop-opacity=".25"/>
+          <stop offset="1" stop-color="#cfd8e8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#sky)"/>
+      <circle cx="1270" cy="160" r="160" fill="url(#moonGlow)"/>
+      <circle cx="1270" cy="160" r="34" fill="#d9dfe9" opacity=".85"/>
+
+      <!-- far rooftops -->
+      <path d="M0 620 L80 600 L80 560 L160 540 L240 560 L240 590 L360 590 L360 550 L420 530 L480 550 L480 600 L620 600 L620 570 L700 545 L780 570 L780 610 L900 610 L900 560 L980 540 L1060 560 L1060 600 L1200 600 L1200 575 L1280 550 L1360 575 L1360 610 L1480 610 L1480 580 L1600 560 L1600 900 L0 900 Z" fill="#0d121d"/>
+
+      <!-- house A -->
+      <g class="house">
+        <path d="M150 760 L150 520 L330 400 L510 520 L510 760 Z" fill="#070a11"/>
+        <rect x="400" y="430" width="34" height="70" fill="#070a11"/>
+        <rect class="win win-a" x="200" y="560" width="70" height="60" fill="#f2b84b"/>
+        <rect class="win" x="390" y="560" width="70" height="60" fill="#1b2434"/>
+        <rect x="300" y="660" width="60" height="100" fill="#141b28"/>
+      </g>
+
+      <!-- house B -->
+      <g class="house">
+        <path d="M1040 760 L1040 540 L1210 430 L1380 540 L1380 760 Z" fill="#070a11"/>
+        <rect class="win" x="1080" y="580" width="66" height="56" fill="#1b2434"/>
+        <rect class="win win-b" x="1270" y="580" width="66" height="56" fill="#f2b84b"/>
+        <rect x="1180" y="670" width="58" height="90" fill="#141b28"/>
+      </g>
+
+      <!-- streetlamp + light cone -->
+      <polygon points="770,365 600,900 960,900" fill="url(#lamp)"/>
+      <rect x="766" y="350" width="8" height="450" fill="#06080d"/>
+      <rect x="740" y="345" width="60" height="12" rx="4" fill="#06080d"/>
+      <circle cx="770" cy="362" r="7" fill="#ffd98a"/>
+
+      <!-- road -->
+      <rect y="760" width="1600" height="140" fill="#0a0e16"/>
+      <g fill="#2a3242" opacity=".7">
+        <rect x="40" y="826" width="90" height="6"/><rect x="230" y="826" width="90" height="6"/>
+        <rect x="420" y="826" width="90" height="6"/><rect x="610" y="826" width="90" height="6"/>
+        <rect x="800" y="826" width="90" height="6"/><rect x="990" y="826" width="90" height="6"/>
+        <rect x="1180" y="826" width="90" height="6"/><rect x="1370" y="826" width="90" height="6"/>
+      </g>
+    </svg>
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div class="torch"></div>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ============ TITLE SCREEN ============ -->
+  <section id="title" class="screen title-screen" aria-label="Title screen">
+    <div class="title-block">
+      <p class="kicker">Computer Science · University of Westminster</p>
+      <h1 class="logo">AHMED<span>SHARIF</span></h1>
+      <p class="fullname">Ahmed Abdiqani Sharif Ahmed</p>
     </div>
-  </header>
+    <button class="press" id="start" type="button">
+      <span class="press-desktop">Press any key</span>
+      <span class="press-touch">Tap to start</span>
+    </button>
+    <a class="skip" href="#levels">Skip intro</a>
+  </section>
 
-  <main id="top">
+  <!-- ============ MAIN MENU ============ -->
+  <section id="menu" class="screen menu-screen" aria-label="Main menu">
 
-    <!-- HERO -->
-    <section class="hero wrap">
-      <p class="eyebrow">Computer Science · University of Westminster</p>
-      <h1>Ahmed Abdiqani Sharif Ahmed</h1>
-      <p class="lede">
-        Second-year Computer Science student in West London. I build backend services in
-        Java and Spring, design databases, and make games in Unreal Engine 5 and Roblox.
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#projects">See my projects</a>
-        <a class="btn" href="#contact">Get in touch</a>
+    <nav class="menu" aria-label="Sections">
+      <div class="menu-head">
+        <span class="menu-name">AHMED SHARIF</span>
+        <span class="menu-sub">Software · Games · IT</span>
       </div>
-    </section>
+      <ul class="menu-list">
+        <li><button type="button" data-panel="levels"><span class="caret">▸</span><span class="idx">01</span>Levels</button></li>
+        <li><button type="button" data-panel="loadout"><span class="caret">▸</span><span class="idx">02</span>Loadout</button></li>
+        <li><button type="button" data-panel="character"><span class="caret">▸</span><span class="idx">03</span>Character</button></li>
+        <li><button type="button" data-panel="contact"><span class="caret">▸</span><span class="idx">04</span>Contact</button></li>
+      </ul>
+      <div class="menu-foot">
+        <span class="dot"></span> Open to part-time work &amp; summer 2027 internships
+      </div>
+    </nav>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="wrap section">
-      <h2>Projects</h2>
+    <div class="panels">
 
-      <article class="project">
-        <div class="project-head">
+      <!-- ---------- LEVELS (projects) ---------- -->
+      <article class="panel" id="panel-levels" aria-labelledby="h-levels">
+        <button class="back" type="button">◂ Back</button>
+        <header class="panel-head">
+          <p class="panel-kicker">01 / Levels</p>
+          <h2 id="h-levels">What I'm building</h2>
+          <p class="panel-intro">Real projects with real progress. Ticked objectives are done, and the rest are what I'm working on next.</p>
+        </header>
+
+        <div class="level">
+          <div class="level-top">
+            <span class="lv">Level 01</span>
+            <span class="status status-live">In development</span>
+          </div>
           <h3>Neighbourhood Watch</h3>
-          <span class="pill pill-progress">In development</span>
+          <p class="tagline">Unreal Engine 5 · Third-person stealth · Uni coursework</p>
+          <p>
+            Two houses, one road and something patrolling outside. You cross between the houses
+            to collect four party supplies and reach the exit. Indoors you're safe. Outdoors,
+            the Watchman hunts you on line of sight. Designed for players around 10–13.
+          </p>
+          <p>
+            The twist is that you can only carry one key at a time. Picking up another
+            swaps it and drops the old one, so every trip outside has to be planned.
+          </p>
+          <h4>Objectives <span class="count"></span></h4>
+          <ul class="objectives">
+            <li class="done">Game concept, rules and walkthrough in a full design doc</li>
+            <li class="done">Design refined after tutor feedback</li>
+            <li class="done">Map blockout: road T-junction, two houses, rooms</li>
+            <li class="done">Restart and win screens</li>
+            <li>Watchman patrol, chase and staying out of the houses</li>
+            <li>One-key carry and swap system</li>
+          </ul>
+          <div class="bar"><i></i></div>
         </div>
-        <p class="meta">Unreal Engine 5 · Game design · University coursework</p>
-        <p>
-          A third-person stealth game for players aged around 10–13. The player crosses between
-          two houses to collect four party supplies and reach the exit. The houses are safe
-          zones, and outside them an AI enemy called the Watchman patrols and chases on line of sight.
-        </p>
-        <ul>
-          <li>Designed the full game loop, rules and level layout in a Game Design Document, refined after tutor feedback.</li>
-          <li>Key system: the player can carry one key at a time, and picking up a different key swaps it and drops the old one, so the route needs planning.</li>
-          <li>Blocked out the map in UE5: road T-junction, two houses and indoor rooms.</li>
-          <li>Built restart and win-screen UI widgets.</li>
+
+        <div class="level">
+          <div class="level-top">
+            <span class="lv">Level 02</span>
+            <span class="status status-live">In progress</span>
+          </div>
+          <h3>House: a Roblox horror-escape chapter</h3>
+          <p class="tagline">Roblox Studio · Lua · Client–server scripting</p>
+          <p>
+            A single playable chapter set in a house: colour-coded keys, locked doors and
+            something that doesn't want you to leave. I'm building it one milestone a week
+            to learn Lua and how Roblox splits work between client and server.
+          </p>
+          <h4>Objectives <span class="count"></span></h4>
+          <ul class="objectives">
+            <li class="done">Green key opens the green door, checked on the server through a RemoteEvent</li>
+            <li class="done">Range check (~14 studs) and an "unlocking" flag so it can't be spammed</li>
+            <li class="done">Unlock sound, and the door and lock removed cleanly</li>
+            <li>Reusable key-to-door mapping for every colour</li>
+            <li>Inventory UI showing the key you're holding</li>
+            <li>Enemy with pathfinding</li>
+            <li>Collectibles, exit and round reset</li>
+          </ul>
+          <div class="bar"><i></i></div>
+        </div>
+
+        <div class="level">
+          <div class="level-top">
+            <span class="lv">Level 03</span>
+            <span class="status status-done">Cleared</span>
+          </div>
+          <h3>Tourism platform data layer</h3>
+          <p class="tagline">PostgreSQL · MongoDB · Uni coursework</p>
+          <p>
+            Designed and queried the data behind a fictional tourism platform in both a
+            relational and a document database, and worked out where each one fits better.
+          </p>
+          <h4>Objectives <span class="count"></span></h4>
+          <ul class="objectives">
+            <li class="done">SQL queries with joins across related tables in PostgreSQL</li>
+            <li class="done">Researched MongoDB transactions and document modelling</li>
+            <li class="done">Part A and Part B submitted</li>
+          </ul>
+          <div class="bar"><i></i></div>
+        </div>
+      </article>
+
+      <!-- ---------- LOADOUT (skills) ---------- -->
+      <article class="panel" id="panel-loadout" aria-labelledby="h-loadout">
+        <button class="back" type="button">◂ Back</button>
+        <header class="panel-head">
+          <p class="panel-kicker">02 / Loadout</p>
+          <h2 id="h-loadout">What I bring</h2>
+        </header>
+
+        <h4 class="slot-group">Equipped</h4>
+        <ul class="slots">
+          <li class="slot"><b>Java</b><span>Language</span></li>
+          <li class="slot"><b>Spring Boot</b><span>REST APIs</span></li>
+          <li class="slot"><b>SQL</b><span>PostgreSQL</span></li>
+          <li class="slot"><b>MongoDB</b><span>Document DB</span></li>
+          <li class="slot"><b>Lua</b><span>Roblox scripting</span></li>
+          <li class="slot"><b>Unreal Engine 5</b><span>Level design</span></li>
+          <li class="slot"><b>OOP</b><span>Design</span></li>
+          <li class="slot"><b>Git</b><span>Version control</span></li>
+          <li class="slot"><b>IntelliJ</b><span>IDE</span></li>
+          <li class="slot"><b>Premiere Pro</b><span>Video editing</span></li>
+          <li class="slot"><b>Photoshop</b><span>Graphics</span></li>
+          <li class="slot"><b>Customer service</b><span>Retail floor</span></li>
+        </ul>
+
+        <h4 class="slot-group">In training</h4>
+        <ul class="slots">
+          <li class="slot slot-training"><b>CompTIA Network+</b><span>Training done · exam next</span></li>
+          <li class="slot slot-training"><b>CompTIA A+</b><span>Course done · exam not yet taken</span></li>
+          <li class="slot slot-training"><b>Game engine architecture</b><span>Studying now</span></li>
         </ul>
       </article>
 
-      <article class="project">
-        <div class="project-head">
-          <h3>Horror-escape chapter (Roblox)</h3>
-          <span class="pill pill-progress">In progress</span>
+      <!-- ---------- CHARACTER (about) ---------- -->
+      <article class="panel" id="panel-character" aria-labelledby="h-character">
+        <button class="back" type="button">◂ Back</button>
+        <header class="panel-head">
+          <p class="panel-kicker">03 / Character</p>
+          <h2 id="h-character">Ahmed Abdiqani Sharif Ahmed</h2>
+        </header>
+
+        <div class="char">
+          <figure class="portrait">
+            <!-- To use your own photo: save it as assets/character.jpg and it'll replace the silhouette automatically -->
+            <img src="assets/character.jpg" alt="Ahmed Sharif" onerror="this.remove()">
+            <svg viewBox="0 0 200 240" aria-hidden="true" class="silhouette">
+              <path d="M100 30c-26 0-44 19-44 46 0 18 7 33 18 42l-2 14c-34 8-58 30-62 68l-2 40h184l-2-40c-4-38-28-60-62-68l-2-14c11-9 18-24 18-42 0-27-18-46-44-46z" fill="#05070c"/>
+            </svg>
+            <figcaption>Player 1</figcaption>
+          </figure>
+
+          <dl class="stats">
+            <div><dt>Class</dt><dd>Computer Science · Year 2</dd></div>
+            <div><dt>Guild</dt><dd>University of Westminster</dd></div>
+            <div><dt>Base</dt><dd>West London</dd></div>
+            <div><dt>Status</dt><dd class="ok">Open to work</dd></div>
+          </dl>
         </div>
-        <p class="meta">Roblox Studio · Lua · Client–server scripting</p>
-        <p>
-          A single playable chapter set in a house, where players find colour-coded keys to
-          unlock doors while avoiding an enemy. I'm building it one milestone a week to learn Lua
-          and Roblox's client–server model properly.
-        </p>
-        <ul>
-          <li>Key/door unlocking runs on the server: a RemoteEvent request is checked against the player's inventory and distance before the door opens.</li>
-          <li>A max interaction range (~14 studs) and an "unlocking" state flag stop players spamming the door or triggering it from far away.</li>
-          <li>Next up: reusable key-to-door mapping, an inventory UI, enemy pathfinding, objectives and a round reset.</li>
+
+        <div class="bio">
+          <p>
+            I'm a second-year Computer Science student in London. I like building things I can
+            actually play and test: a stealth game in Unreal, a horror chapter in Roblox,
+            and backend APIs in Java and Spring for uni.
+          </p>
+          <p>
+            I'm also working towards CompTIA Network+, so I'm just as happy fixing a network
+            as writing code. I'm looking for part-time work alongside my degree and a summer
+            2027 internship in software or IT.
+          </p>
+        </div>
+
+        <h4 class="sub">Quest log</h4>
+        <ul class="quests">
+          <li>
+            <div class="q-top"><b>Retail Associate</b><span>TK Maxx</span></div>
+            <p>Helped customers on the shop floor, looked after my own departments, and worked across several of them, switching tasks during busy periods.</p>
+          </li>
+          <li>
+            <div class="q-top"><b>BSc Computer Science</b><span>University of Westminster</span></div>
+            <p>Object-Oriented Programming (Java &amp; Spring), Database Systems, Game Engine Architecture.</p>
+          </li>
         </ul>
       </article>
 
-      <article class="project">
-        <div class="project-head">
-          <h3>Tourism platform data design</h3>
-          <span class="pill pill-done">Submitted</span>
-        </div>
-        <p class="meta">PostgreSQL · MongoDB · University coursework</p>
-        <p>
-          Database Systems coursework designing the data layer for a fictional tourism
-          platform, using both relational and document databases.
-        </p>
-        <ul>
-          <li>Wrote SQL queries in PostgreSQL using joins across related tables.</li>
-          <li>Looked at where MongoDB's document model and multi-document transactions fit better than a relational design.</li>
+      <!-- ---------- CONTACT ---------- -->
+      <article class="panel" id="panel-contact" aria-labelledby="h-contact">
+        <button class="back" type="button">◂ Back</button>
+        <header class="panel-head">
+          <p class="panel-kicker">04 / Contact</p>
+          <h2 id="h-contact">Join the party</h2>
+          <p class="panel-intro">Hiring for part-time, an internship, or want to talk games or code? Get in touch.</p>
+        </header>
+        <ul class="links">
+          <li><a href="mailto:sallyman5741@gmail.com"><span class="l-k">Email</span><span class="l-v">sallyman5741@gmail.com</span><span class="l-go">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/ahmed-abdiqani-sharif-ahmed/" target="_blank" rel="noopener"><span class="l-k">LinkedIn</span><span class="l-v">ahmed-abdiqani-sharif-ahmed</span><span class="l-go">↗</span></a></li>
+          <li><a href="https://github.com/Sallyman1" target="_blank" rel="noopener"><span class="l-k">GitHub</span><span class="l-v">Sallyman1</span><span class="l-go">↗</span></a></li>
         </ul>
       </article>
-    </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="wrap section">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul class="tags">
-            <li>Java</li><li>SQL</li><li>Lua</li><li>HTML &amp; CSS</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Backend</h3>
-          <ul class="tags">
-            <li>Spring Boot</li><li>REST APIs</li><li>Exception handling</li><li>OOP</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Data</h3>
-          <ul class="tags">
-            <li>PostgreSQL</li><li>MongoDB</li><li>Data modelling</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Games</h3>
-          <ul class="tags">
-            <li>Unreal Engine 5</li><li>Roblox Studio</li><li>Game design docs</li><li>Engine architecture</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>IT &amp; networking</h3>
-          <ul class="tags">
-            <li>TCP/IP &amp; OSI model</li><li>Subnetting</li><li>Hardware troubleshooting</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <ul class="tags">
-            <li>IntelliJ IDEA</li><li>Git &amp; GitHub</li><li>Premiere Pro</li><li>Photoshop</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- EXPERIENCE & EDUCATION -->
-    <section id="experience" class="wrap section">
-      <h2>Experience &amp; education</h2>
-
-      <div class="timeline">
-        <div class="entry">
-          <div class="entry-head">
-            <h3>BSc Computer Science</h3>
-            <span class="when">Year 2</span>
-          </div>
-          <p class="meta">University of Westminster, London</p>
-          <p>Modules include Object-Oriented Programming (Java &amp; Spring), Database Systems and Game Engine Architecture.</p>
-        </div>
-
-        <div class="entry">
-          <div class="entry-head">
-            <h3>Retail Associate</h3>
-          </div>
-          <p class="meta">TK Maxx</p>
-          <ul>
-            <li>Helped customers on the shop floor, finding products and answering questions.</li>
-            <li>Looked after my own departments, keeping them stocked, organised and running smoothly.</li>
-            <li>Worked across several departments, juggling tasks during busy periods.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <div class="entry-head">
-            <h3>Certifications in progress</h3>
-          </div>
-          <ul>
-            <li>CompTIA Network+ (N10-009): training complete, exam planned</li>
-            <li>CompTIA A+: course complete, exam not yet taken</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="wrap section contact">
-      <h2>Contact</h2>
-      <p>Open to part-time work alongside my degree, and to summer 2027 internships in software or IT.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="mailto:sallyman5741@gmail.com">Email me</a>
-        <a class="btn" href="https://github.com/Sallyman1" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/ahmed-abdiqani-sharif-ahmed/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="wrap footer">
-    <p>© 2026 Ahmed Abdiqani Sharif Ahmed</p>
+  <footer class="hints" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+    <span><kbd>Enter</kbd> Select</span>
+    <span><kbd>Esc</kbd> Back</span>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
