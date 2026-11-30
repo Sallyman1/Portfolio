@@ -1,0 +1,139 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #f7f3ec;          /* warm cream */
+  --surface: #fffdf9;
+  --text: #1d1b18;
+  --muted: #6b655c;
+  --line: #e6dfd3;
+  --accent: #2f5d50;      /* deep green */
+  --accent-ink: #ffffff;
+  --tag-bg: #efe8dc;
+  --progress: #9a6b12;
+  --progress-bg: #f6ead2;
+  --done: #2f5d50;
+  --done-bg: #dfeae5;
+  --todo: #b3261e;
+  --radius: 14px;
+  --maxw: 880px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513;
+    --surface: #1f1d1a;
+    --text: #efebe4;
+    --muted: #a39c91;
+    --line: #34312c;
+    --accent: #7fb8a6;
+    --accent-ink: #10201b;
+    --tag-bg: #2a2723;
+    --progress: #e3b664;
+    --progress-bg: #3a2f1b;
+    --done: #7fb8a6;
+    --done-bg: #1f332d;
+    --todo: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+p { margin: 0 0 .75rem; }
+ul { margin: 0; padding-left: 1.2rem; }
+li { margin-bottom: .35rem; }
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 1rem; }
+.brand { font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
+.nav nav { display: flex; gap: 1.25rem; overflow-x: auto; }
+.nav nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem; white-space: nowrap; }
+.nav nav a:hover { color: var(--text); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 88px 16px 56px; }
+.eyebrow {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: .8rem; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+}
+.hero h1 { font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: -.02em; margin-bottom: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; margin-bottom: 1.75rem; }
+
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-block; padding: .7rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { border-color: var(--accent); }
+
+/* ---------- Sections ---------- */
+.section { padding-top: 40px; padding-bottom: 40px; }
+.section > h2 { font-size: 1.5rem; margin-bottom: 1.5rem; letter-spacing: -.01em; }
+.meta { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Projects ---------- */
+.project {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; margin-bottom: 16px;
+}
+.project-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .35rem; }
+.project h3 { font-size: 1.2rem; }
+.pill { font-size: .75rem; font-weight: 600; padding: .2rem .65rem; border-radius: 999px; white-space: nowrap; }
+.pill-progress { color: var(--progress); background: var(--progress-bg); }
+.pill-done { color: var(--done); background: var(--done-bg); }
+
+/* ---------- Skills ---------- */
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.skill-group h3 { font-size: .95rem; margin-bottom: .75rem; }
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li { margin: 0; background: var(--tag-bg); padding: .25rem .65rem; border-radius: 8px; font-size: .85rem; }
+
+/* ---------- Timeline ---------- */
+.timeline { border-left: 2px solid var(--line); padding-left: 20px; }
+.entry { position: relative; padding-bottom: 24px; }
+.entry::before {
+  content: ""; position: absolute; left: -27px; top: 6px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+.entry h3 { font-size: 1.05rem; }
+.when { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+
+/* ---------- Contact / footer ---------- */
+.contact p { color: var(--muted); max-width: 60ch; margin-bottom: 1.25rem; }
+.footer { padding-top: 32px; padding-bottom: 48px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 24px; }
+
+/* ---------- Placeholders: remove .todo / .todo-btn once filled in ---------- */
+.todo { color: var(--todo); font-style: italic; }
+.todo-btn { outline: 2px dashed var(--todo); outline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .hero { padding-top: 56px; }
+  .nav nav { gap: .9rem; }
+  .project { padding: 18px; }
+}

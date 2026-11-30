@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Abdiqani Sharif Ahmed · Portfolio</title>
+  <meta name="description" content="Computer Science student at the University of Westminster. Java and Spring, databases, and game development in Unreal Engine 5 and Roblox (Lua).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">Ahmed Sharif</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero wrap">
+      <p class="eyebrow">Computer Science · University of Westminster</p>
+      <h1>Ahmed Abdiqani Sharif Ahmed</h1>
+      <p class="lede">
+        Second-year Computer Science student in West London. I build backend services in
+        Java and Spring, design databases, and make games in Unreal Engine 5 and Roblox.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="wrap section">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Neighbourhood Watch</h3>
+          <span class="pill pill-progress">In development</span>
+        </div>
+        <p class="meta">Unreal Engine 5 · Game design · University coursework</p>
+        <p>
+          A third-person stealth game for players aged around 10–13. The player crosses between
+          two houses to collect four party supplies and reach the exit. The houses are safe
+          zones, and outside them an AI enemy called the Watchman patrols and chases on line of sight.
+        </p>
+        <ul>
+          <li>Designed the full game loop, rules and level layout in a Game Design Document, refined after tutor feedback.</li>
+          <li>Key system: the player can carry one key at a time, and picking up a different key swaps it and drops the old one, so the route needs planning.</li>
+          <li>Blocked out the map in UE5: road T-junction, two houses and indoor rooms.</li>
+          <li>Built restart and win-screen UI widgets.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Horror-escape chapter (Roblox)</h3>
+          <span class="pill pill-progress">In progress</span>
+        </div>
+        <p class="meta">Roblox Studio · Lua · Client–server scripting</p>
+        <p>
+          A single playable chapter set in a house, where players find colour-coded keys to
+          unlock doors while avoiding an enemy. I'm building it one milestone a week to learn Lua
+          and Roblox's client–server model properly.
+        </p>
+        <ul>
+          <li>Key/door unlocking runs on the server: a RemoteEvent request is checked against the player's inventory and distance before the door opens.</li>
+          <li>A max interaction range (~14 studs) and an "unlocking" state flag stop players spamming the door or triggering it from far away.</li>
+          <li>Next up: reusable key-to-door mapping, an inventory UI, enemy pathfinding, objectives and a round reset.</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Tourism platform data design</h3>
+          <span class="pill pill-done">Submitted</span>
+        </div>
+        <p class="meta">PostgreSQL · MongoDB · University coursework</p>
+        <p>
+          Database Systems coursework designing the data layer for a fictional tourism
+          platform, using both relational and document databases.
+        </p>
+        <ul>
+          <li>Wrote SQL queries in PostgreSQL using joins across related tables.</li>
+          <li>Looked at where MongoDB's document model and multi-document transactions fit better than a relational design.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="wrap section">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="tags">
+            <li>Java</li><li>SQL</li><li>Lua</li><li>HTML &amp; CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <ul class="tags">
+            <li>Spring Boot</li><li>REST APIs</li><li>Exception handling</li><li>OOP</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Data</h3>
+          <ul class="tags">
+            <li>PostgreSQL</li><li>MongoDB</li><li>Data modelling</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Games</h3>
+          <ul class="tags">
+            <li>Unreal Engine 5</li><li>Roblox Studio</li><li>Game design docs</li><li>Engine architecture</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>IT &amp; networking</h3>
+          <ul class="tags">
+            <li>TCP/IP &amp; OSI model</li><li>Subnetting</li><li>Hardware troubleshooting</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="tags">
+            <li>IntelliJ IDEA</li><li>Git &amp; GitHub</li><li>Premiere Pro</li><li>Photoshop</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="wrap section">
+      <h2>Experience &amp; education</h2>
+
+      <div class="timeline">
+        <div class="entry">
+          <div class="entry-head">
+            <h3>BSc Computer Science</h3>
+            <span class="when">Year 2</span>
+          </div>
+          <p class="meta">University of Westminster, London</p>
+          <p>Modules include Object-Oriented Programming (Java &amp; Spring), Database Systems and Game Engine Architecture.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Retail Associate</h3>
+          </div>
+          <p class="meta">TK Maxx</p>
+          <ul>
+            <li>Helped customers on the shop floor, finding products and answering questions.</li>
+            <li>Looked after my own departments, keeping them stocked, organised and running smoothly.</li>
+            <li>Worked across several departments, juggling tasks during busy periods.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <h3>Certifications in progress</h3>
+          </div>
+          <ul>
+            <li>CompTIA Network+ (N10-009): training complete, exam planned</li>
+            <li>CompTIA A+: course complete, exam not yet taken</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap section contact">
+      <h2>Contact</h2>
+      <p>Open to part-time work alongside my degree, and to summer 2027 internships in software or IT.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:sallyman5741@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/Sallyman1" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-abdiqani-sharif-ahmed/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Ahmed Abdiqani Sharif Ahmed</p>
+  </footer>
+
+</body>
+</html>
